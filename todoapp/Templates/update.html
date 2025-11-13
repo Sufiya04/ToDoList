@@ -2,20 +2,67 @@
 <html>
     <head>
         <title>Update</title>
+        <style>
+            body
+            {
+                background-color: #f6eaf3;
+            }
+            h1
+            {
+                color: rgb(101, 2, 2);
+                text-align: center;
+            }
+            div
+            {
+                border: 1.5px solid #61257c;
+                border-radius: 20px;
+                margin-top: 30px;
+                width: 300px;
+                height: 450px;
+                margin-left: 425px;
+                padding: 30px;
+                background-color: #e4d6e9;
+            }
+            input,textarea
+            {
+                width: 90%;
+                padding: 5px;
+                border: 1px solid #b69bc0;
+                border-radius: 5px
+            }
+            button
+            {
+                background-color: #e4d6e9;
+                border: 1.5px solid #61257c;
+                padding: 10px 20px;
+                border-radius: 5px;
+            }
+            a
+            {
+                text-decoration: none;
+            }
+        </style>
     </head>
     <body>
-        <h1>Update Task</h1>
-        <form action="" method="post">
-            {% csrf_token %}
-            <label for="task">Task</label>
-            <input type="text" value="{{ tsk.task }}">
-            <label for="des">Description</label>
-            <textarea name="description" id="" cols="30" rows="10">
-                {{ tsk.des }}
-            </textarea>
-            <button type="submit">Update Task</button>
-        </form>
-        <br><br>
-        <a href="{% url 'view' %}">Back to Task</a>
+        
+        <div>
+            <h1>Update Task</h1>
+            <form action="" method="post">
+                {% csrf_token %}
+                <label for="task">Task</label>
+                <br><br>
+                <input type="text" name="task" value="{{ todo.task }}">
+                <br><br>
+                <label for="des">Description</label>
+                <br><br>
+                <textarea name="des" cols="30" rows="10">
+                    {{ todo.des }}
+                </textarea>
+                <br><br>
+                <button type="submit">Update Task</button>
+            </form>
+            <br><br>
+            <a href="{% url 'display' %}">Back to Task</a>
+        </div>
     </body>
 </html>

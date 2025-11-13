@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Page</title>
+        <style>
+            body
+            {
+                background-color: #f6eaf3;
+                display: flex;
+                justify-content: center;
+            }
+            h1
+            {
+                color: rgb(101, 2, 2);
+                text-align: center;
+            }
+            div
+            {
+                border: 1.5px solid #61257c;
+                border-radius: 20px;
+                margin-top: 100px;
+                width: 300px;
+                height: 450px;
+                margin-right: 50px;
+                padding-left: 10px;
+                background-color: #e4d6e9;
+            }
+            #display
+            {
+                width: 400px;
+                overflow: auto;
+            }
+            input,textarea
+            {
+                width: 90%;
+                padding: 5px;
+                border: 1px solid #b69bc0;
+                border-radius: 5px
+            }
+            input,textarea:focus
+            {
+                border-color: #3d1451;
+            }
+            button
+            {
+                background-color: #e4d6e9;
+                border: none;
+            }
+            table
+            {
+                border-collapse: collapse;
+            }
+            td,th
+            {
+                padding: 14px;
+            }
+            a
+            {
+                text-decoration: none;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="add">
+            <h1>Add Task</h1>
+            <form action="" method="post">
+                {% csrf_token %}
+                <input type="text" name="task" placeholder="Task">
+                <br><br>
+                <textarea type="text" name="des" placeholder="Description"></textarea>
+                <br><br>
+                <button style="border: 1.5px solid #61257c;padding: 5px 15px;border-radius: 5px;">Add</button>
+                <br><br>
+            </form>
+        </div>
+        <div id="display">
+            <h1>Task List</h1>
+            <br><br>
+            <table border="1px">
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Description</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in all %}
+                    <tr>
+                        <td>{{ i.task }}</td>
+                        <td>{{ i.des }}</td>
+                        <td>
+                            <button><a href="{% url 'update' i.id %}">Edit</a></button>
+                        </td>
+                        <td>
+                            <button><a href="{% url 'delete' i.id %}">Delete</a></button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html> 
