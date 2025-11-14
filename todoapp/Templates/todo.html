@@ -7,6 +7,11 @@
             body
             {
                 background-color: #f6eaf3;
+            }
+            .container
+            {
+                width: 100%;
+                height: 100%;
                 display: flex;
                 justify-content: center;
             }
@@ -15,12 +20,12 @@
                 color: rgb(101, 2, 2);
                 text-align: center;
             }
-            div
+            .card
             {
                 border: 1.5px solid #61257c;
                 border-radius: 20px;
                 margin-top: 100px;
-                width: 300px;
+                width: 350px;
                 height: 450px;
                 margin-right: 50px;
                 padding-left: 10px;
@@ -28,7 +33,7 @@
             }
             #display
             {
-                width: 400px;
+                /* width: 350px; */
                 overflow: auto;
             }
             input,textarea
@@ -53,54 +58,67 @@
             }
             td,th
             {
-                padding: 14px;
+                padding: 14px 10px;
             }
             a
             {
                 text-decoration: none;
             }
+            @media(max-width:786px)
+            {
+                .container
+                {
+                    flex-direction: column;
+                }
+                .card{
+                    width: 200px;
+                    height: 300px;
+                }
+            }
         </style>
     </head>
     <body>
-        <div id="add">
-            <h1>Add Task</h1>
-            <form action="" method="post">
-                {% csrf_token %}
-                <input type="text" name="task" placeholder="Task">
+        <div class="container">
+            <div class="card" id="add">
+                <h1>Add Task</h1>
+                <form action="" method="post">
+                    {% csrf_token %}
+                    <input type="text" name="task" placeholder="Task">
+                    <br><br>
+                    <textarea type="text" name="des" placeholder="Description"></textarea>
+                    <br><br>
+                    <button style="border: 1.5px solid #61257c;padding: 5px 15px;border-radius: 5px;">Add</button>
+                    <br><br>
+                </form>
+            </div>
+            <div class="card" id="display">
+                <h1>Task List</h1>
                 <br><br>
-                <textarea type="text" name="des" placeholder="Description"></textarea>
-                <br><br>
-                <button style="border: 1.5px solid #61257c;padding: 5px 15px;border-radius: 5px;">Add</button>
-                <br><br>
-            </form>
-        </div>
-        <div id="display">
-            <h1>Task List</h1>
-            <br><br>
-            <table border="1px">
-                <thead>
-                    <tr>
-                        <th>Task</th>
-                        <th>Description</th>
-                        <th>Edit</th>
-                        <th>Delete</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for i in all %}
-                    <tr>
-                        <td>{{ i.task }}</td>
-                        <td>{{ i.des }}</td>
-                        <td>
-                            <button><a href="{% url 'update' i.id %}">Edit</a></button>
-                        </td>
-                        <td>
-                            <button><a href="{% url 'delete' i.id %}">Delete</a></button>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+                <table border="1px">
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Description</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in all %}
+                        <tr>
+                            <td>{{ i.task }}</td>
+                            <td>{{ i.des }}</td>
+                            <td>
+                                <button><a href="{% url 'update' i.id %}">Edit</a></button>
+                            </td>
+                            <td>
+                                <button><a href="{% url 'delete' i.id %}">Delete</a></button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         </div>
     </body>
 </html> 
